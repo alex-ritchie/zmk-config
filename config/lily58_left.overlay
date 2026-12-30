@@ -1,5 +1,3 @@
+// Defines right_encoder (disabled on this half) so the keymap's sensors list
+// can reference it. The stock shield enables left_encoder on this half.
 #include "lily58_encoders.dtsi"
-
-&left_encoder {
-    status = "okay";
-};

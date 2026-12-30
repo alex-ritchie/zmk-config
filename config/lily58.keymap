@@ -9,6 +9,13 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/ext_power.h>
 
+// Both encoders, in the same order on both halves: the right half reports its
+// knob by its position in this list. The keymap loads after the stock shield
+// files, so both labels exist here (right_encoder: lily58_encoders.dtsi).
+&sensors {
+    sensors = <&left_encoder &right_encoder>;
+};
+
 / {
     keymap {
         compatible = "zmk,keymap";
@@ -28,7 +35,7 @@
                         &kp LALT &kp LGUI &mo 1  &kp SPACE  &kp RET  &mo 2  &kp BSPC &kp RGUI
             >;
 
-            // One entry per encoder, in the order listed in lily58_encoders.dtsi:
+            // One entry per encoder, in the &sensors order at the top of this file:
             // left knob first, then right knob. Each is <clockwise counter-clockwise>.
             sensor-bindings = <
                 &inc_dec_kp C_VOL_UP C_VOL_DN

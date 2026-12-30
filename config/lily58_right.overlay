@@ -3,3 +3,13 @@
 &right_encoder {
     status = "okay";
 };
+
+/ {
+    // The stock left_encoder is on the same pins and is enabled by default, so
+    // turn it off on this half. Referenced by node name rather than &left_encoder
+    // because the stock shield (which defines that label) hasn't loaded yet; the
+    // two definitions of this node merge.
+    encoder_left {
+        status = "disabled";
+    };
+};

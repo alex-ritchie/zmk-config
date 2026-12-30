@@ -1,12 +1,12 @@
 /*
- * Encoders for both halves. ZMK's stock Lily58 shield only defines left_encoder
+ * Right-half encoder. ZMK's stock Lily58 shield only defines left_encoder
  * (Pro Micro pins 21/20), so the right one is added here on the same pins,
  * since both halves use the same PCB.
  *
- * Both halves must list the same sensors, in the same order: the right half
- * reports its encoder to the left half by its position in this list, and the
- * keymap's sensor-bindings use that same order. Each half then enables only
- * its own encoder (see lily58_left.overlay / lily58_right.overlay).
+ * Load order matters: ZMK reads config/lily58_<side>.overlay BEFORE the stock
+ * shield files, and config/lily58.keymap AFTER them. So this file can't use
+ * stock labels like &left_encoder or &sensors; the keymap overrides the sensors
+ * list instead, once both encoders exist.
  *
  * If the right knob turns the wrong way, swap its a-gpios and b-gpios pins.
  */
@@ -19,12 +19,4 @@
         steps = <80>;
         status = "disabled";
     };
-};
-
-&left_encoder {
-    status = "disabled";
-};
-
-&sensors {
-    sensors = <&left_encoder &right_encoder>;
 };
